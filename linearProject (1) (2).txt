@@ -1,0 +1,123 @@
+https://colab.research.google.com/drive/1ShOGg-9LPOKr7bQEIM7whYnMErhet62_?usp=sharing  
+.......
+........ 
+import numpy as np
+from sympy import Matrix, symbols, Function, dsolve, Eq
+
+# إدخال مصفوفة
+def input_matrix_numpy(name="Matrix"):
+    rows = int(input(f"Enter rows for {name}: "))
+    cols = int(input(f"Enter cols for {name}: "))
+    mat = []
+    for i in range(rows):
+        row = [float(x) for x in input(f"Row {i+1}: ").split()]
+        mat.append(row)
+    return np.array(mat)
+
+def input_matrix_sympy(name="Matrix"):
+    rows = int(input(f"Enter rows for {name}: "))
+    cols = int(input(f"Enter cols for {name}: "))
+    mat = []
+    for i in range(rows):
+        row = [float(x) for x in input(f"Row {i+1}: ").split()]
+        mat.append(row)
+    return Matrix(mat)
+
+# REF و RREF
+def do_ref():
+    M = input_matrix_sympy("Matrix")
+    print("REF:", M.echelon_form())  # يعطي الشكل المثلثي للصفوف
+
+def do_rref():
+    M = input_matrix_sympy("Matrix")
+    rref_mat, pivots = M.rref()
+    print("RREF:", rref_mat, "\nPivot Columns:", pivots)  # الشكل المثلثي المبسط
+
+# العمليات الحسابية
+def matrix_add():
+    A = input_matrix_numpy("Matrix A"); B = input_matrix_numpy("Matrix B")
+    print("A + B =\n", A + B)  # جمع المصفوفات
+
+def matrix_sub():
+    A = input_matrix_numpy("Matrix A"); B = input_matrix_numpy("Matrix B")
+    print("A - B =\n", A - B)  # طرح المصفوفات
+
+def scalar_mult():
+    M = input_matrix_numpy("Matrix"); k = float(input("Enter scalar: "))
+    print("Scalar * Matrix =\n", k * M)  # ضرب عدد بالمصفوفة
+
+def matrix_mult():
+    A = input_matrix_numpy("Matrix A"); B = input_matrix_numpy("Matrix B")
+    print("A x B =\n", A.dot(B))  # ضرب المصفوفات
+
+def matrix_det():
+    A = input_matrix_numpy("Square Matrix")
+    print("Determinant =", np.linalg.det(A))  # حساب المحدد
+
+# Cramer’s Rule
+def cramer():
+    A = input_matrix_sympy("Coefficient Matrix"); b = input_matrix_sympy("Constants Vector")
+    if A.det() == 0: print("No unique solution"); return
+    print("Solution:", A.solve(b))  # حل المعادلات
+
+# Linear Independence
+def linear_independence():
+    A = input_matrix_sympy("Matrix"); r = A.rank()
+    print("Rank =", r); print("Linearly Independent" if r==A.rows else "Linearly Dependent")  # تحقق من الاستقلالية
+
+# Basis & Dimension
+def basis_dimension():
+    A = input_matrix_sympy("Matrix")
+    print("Row Space Basis:", A.rowspace())  # أساس الصفوف
+    print("Column Space Basis:", A.columnspace())  # أساس الأعمدة
+    print("Dimension of Span =", A.rank())  # البعد
+
+# Eigenvalues & Diagonalization
+def eigen_diag():
+    A = input_matrix_numpy("Square Matrix")
+    eigvals, eigvecs = np.linalg.eig(A)
+    print("Eigenvalues:", eigvals)
+    print("Eigenvectors (columns):\n", eigvecs)  # قيم ومتجهات Eigen
+
+# Differential Equation Solver
+def differential_solver():
+    x = symbols('x'); y = Function('y')
+    ode = input("Enter ODE (مثال: Eq(Derivative(y(x),x),x*y(x))): ")
+    print("Solution:", dsolve(eval(ode)))  # حل المعادلة التفاضلية
+
+# القائمة الرئيسية
+def main():
+    while True:
+        print("\n===== Linear Algebra & Differential Equation Tool =====")
+        print("1. REF (Row Echelon Form)")
+        print("2. RREF (Reduced Row Echelon Form)")
+        print("3. Matrix Addition (A + B)")
+        print("4. Matrix Subtraction (A - B)")
+        print("5. Scalar Multiplication (k * A)")
+        print("6. Matrix Multiplication (A x B)")
+        print("7. Determinant of a Square Matrix")
+        print("8. Cramer's Rule (Solve Linear Equations)")
+        print("9. Linear Independence Check")
+        print("10. Basis & Dimension (Row/Column Space)")
+        print("11. Eigenvalues & Eigenvectors")
+        print("12. Differential Equation Solver")
+        print("0. Exit")
+
+        choice = input("Enter your choice: ")
+        if choice=="1": do_ref()
+        elif choice=="2": do_rref()
+        elif choice=="3": matrix_add()
+        elif choice=="4": matrix_sub()
+        elif choice=="5": scalar_mult()
+        elif choice=="6": matrix_mult()
+        elif choice=="7": matrix_det()
+        elif choice=="8": cramer()
+        elif choice=="9": linear_independence()
+        elif choice=="10": basis_dimension()
+        elif choice=="11": eigen_diag()
+        elif choice=="12": differential_solver()
+        elif choice=="0": print("Goodbye!"); break
+        else: print("Invalid choice. Please try again.")
+
+if __name__ == "__main__":
+    main()
